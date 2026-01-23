@@ -1,6 +1,7 @@
 """Plotter"""
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib import rcParams
 from mpl_toolkits.mplot3d import Axes3D
 from solver import friction_factor, friction_factor_colebrook_only
 
@@ -10,6 +11,8 @@ K = np.logspace(-6, -0.5, 200)
 Re_grid, K_grid = np.meshgrid(Re, K)
 f_interp = friction_factor(Re_grid, K_grid)
 f_colebrook = friction_factor_colebrook_only(Re_grid, K_grid)
+
+rcParams['axes3d.mouserotationstyle'] = 'azel'
 
 fig = plt.figure(figsize=(12, 7))
 ax1 = fig.add_subplot(121, projection='3d')
